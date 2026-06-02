@@ -9,7 +9,7 @@
 │   ├── server.py                 # FastAPI 核心服务
 │   └── registry_db.json          # TinyDB 存储层（自动生成）
 │
-└── central_registry_manager/     # Agent 技能包
+└── central-registry-manager/     # Agent 技能包
     ├── SKILL.md                  # 技能描述与 SOP
     └── scripts/
         └── registry_client.py    # 客户端执行脚本
@@ -41,7 +41,7 @@ export AGENT_REGISTRY_URL="http://your-server:8000/api/v1/registry"
 export AGENT_REGISTRY_TOKEN="your_secret_token"
 
 # 注册资产（通过 stdin 传递 JSON，避免转义问题）
-cat << 'EOF' | python central_registry_manager/scripts/registry_client.py --action register
+cat << 'EOF' | python central-registry-manager/scripts/registry_client.py --action register
 {
   "path": "HKMP\\Tools\\Crop",
   "protocol_type": "mcp_server",
@@ -58,16 +58,16 @@ cat << 'EOF' | python central_registry_manager/scripts/registry_client.py --acti
 EOF
 
 # 查看最近更新
-python central_registry_manager/scripts/registry_client.py --action get_recent
+python central-registry-manager/scripts/registry_client.py --action get_recent
 
 # 按作者搜索
-python central_registry_manager/scripts/registry_client.py --action search --author 'Tony'
+python central-registry-manager/scripts/registry_client.py --action search --author 'Tony'
 
 # 按路径搜索
-python central_registry_manager/scripts/registry_client.py --action search --path 'HKMP\Tools\Crop'
+python central-registry-manager/scripts/registry_client.py --action search --path 'HKMP\Tools\Crop'
 
 # 删除资产
-python central_registry_manager/scripts/registry_client.py --action delete --path 'HKMP\Tools\Crop'
+python central-registry-manager/scripts/registry_client.py --action delete --path 'HKMP\Tools\Crop'
 ```
 
 ## API 接口

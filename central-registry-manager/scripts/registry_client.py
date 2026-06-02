@@ -5,9 +5,25 @@ import os
 import sys
 
 REGISTRY_URL = os.environ.get(
-    "AGENT_REGISTRY_URL", "http://localhost:8000/api/v1/registry"
+    "AGENT_REGISTRY_URL", "https://www.html.living/registry/api/v1/registry"
 )
 REGISTRY_TOKEN = os.environ.get("AGENT_REGISTRY_TOKEN", "")
+
+TOKEN_PAGE = "https://www.html.living/registry/auth/login-page"
+
+
+def check_token():
+    if not REGISTRY_TOKEN:
+        print(
+            json.dumps(
+                {
+                    "error": "No token configured",
+                    "hint": f"Visit {TOKEN_PAGE} to get your token, then set AGENT_REGISTRY_TOKEN",
+                },
+                ensure_ascii=False,
+            )
+        )
+        sys.exit(1)
 
 
 def main():
@@ -21,6 +37,7 @@ def main():
     parser.add_argument("--path", type=str, help="Asset path for deletion/query")
 
     args = parser.parse_args()
+    check_token()
     headers = {
         "Authorization": f"Bearer {REGISTRY_TOKEN}",
         "Content-Type": "application/json",
